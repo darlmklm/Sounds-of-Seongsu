@@ -38,7 +38,7 @@ button:disabled{opacity:.5;cursor:wait}
 #hud.clean #cleanButton{opacity:.25}
 #hud.clean #playButton:hover,#hud.clean #cleanButton:hover{opacity:1}
 @media (max-width:790px){.header{left:13px;right:13px;top:14px}.brand{font-size:12px}.stats{font-size:10px}#notice,#help{display:none}#controls{left:12px;right:12px;top:128px;bottom:auto;grid-template-columns:1fr;gap:8px}.controls-left{order:2}.signal{order:1}.controls-right{order:3;justify-content:space-between}button{padding:8px 11px;min-height:36px}.meter-wrap{display:none}}
-</style></head>
+</style><style>#hud{display:none!important}html,body{background:#000}</style></head>
 <body>
 <canvas id="stage" aria-label="분수 소리에 맞춰 水 글자가 물줄기를 이루는 서울숲 분수"></canvas>
 <div id="hud">
@@ -515,7 +515,8 @@ button:disabled{opacity:.5;cursor:wait}
   function arm(){if(armed)return;armed=true;
     ['pointerdown','pointerup','mousedown','click','keydown','touchstart','touchend'].forEach(function(t){addEventListener(t,go,true);});}
   arm();                                    /* any first click / tap / key press starts the sound at once, if the browser did not allow autoplay */
-  var rdy=0;
+  var rdy=0,early=0;
+  var ev=setInterval(function(){ if(playing()||early>60){clearInterval(ev);return;} var a=window.__audio; if(a&&a.paused&&a.readyState>=2){early++;var p=a.play();if(p&&p.catch)p.catch(function(){});} },60);
   var iv=setInterval(function(){
     if(playing()){hint.classList.remove('on');return;}
     if(ready()){                                   /* loading/analysis finished: start right away; the hint appears only if the browser really blocks the sound */
