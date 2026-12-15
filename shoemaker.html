@@ -1,6 +1,40 @@
 <!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Sounds of Seongsu — 수제화거리</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<head><meta charset="utf-8">
+<!--
+  Sounds of Seongsu · 성수동의 소리를 시각화한 인터랙티브 웹 작품
+  © 2026 darlmklm. All rights reserved.
+  Concept · Design · Development : darlmklm
+  Sound   : 성수동 현장 녹음 (카페거리·연무장길·서울숲 분수·수제화거리·성수역 2호선)  — darlmklm
+  Photo   : 성수동 현장 촬영 — darlmklm
+  Font    : Pretendard (SIL Open Font License 1.1, © Kil Hyung-jin) — https://github.com/orioncactus/pretendard (via jsDelivr)
+  Built with : HTML · CSS · JavaScript (Canvas 2D / Web Audio API). 외부 라이브러리 없음.
+  Contact : https://github.com/darlmklm
+-->
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Sounds of Seongsu — 수제화거리</title>
+<!--SEO-BLOCK-->
+<meta name="description" content="수제화거리의 망치질과 재봉틀 소리를 날카로운 별의 생성과 소멸로 시각화한 인터랙티브 웹 작품입니다.">
+<meta name="author" content="darlmklm">
+<meta name="copyright" content="© 2026 darlmklm. All rights reserved.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://darlmklm.github.io/Sounds-of-Seongsu/shoemaker.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Cpath d='M22 12h24v40H22z' fill='%23ebff00'/%3E%3Cpath d='M22 12l-8 4v36l8 4z' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sounds of Seongsu">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Sounds of Seongsu — 수제화거리">
+<meta property="og:description" content="수제화거리의 망치질과 재봉틀 소리를 날카로운 별의 생성과 소멸로 시각화한 인터랙티브 웹 작품입니다.">
+<meta property="og:url" content="https://darlmklm.github.io/Sounds-of-Seongsu/shoemaker.html">
+<meta property="og:image" content="https://darlmklm.github.io/Sounds-of-Seongsu/thumbnail.jpg">
+<meta property="og:image:width" content="720"><meta property="og:image:height" content="480">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sounds of Seongsu — 수제화거리">
+<meta name="twitter:description" content="수제화거리의 망치질과 재봉틀 소리를 날카로운 별의 생성과 소멸로 시각화한 인터랙티브 웹 작품입니다.">
+<meta name="twitter:image" content="https://darlmklm.github.io/Sounds-of-Seongsu/thumbnail.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Sounds of Seongsu — 수제화거리","description":"수제화거리의 망치질과 재봉틀 소리를 날카로운 별의 생성과 소멸로 시각화한 인터랙티브 웹 작품입니다.","inLanguage":"ko","author":{"@type":"Person","name":"darlmklm","url":"https://github.com/darlmklm"},"copyrightHolder":{"@type":"Person","name":"darlmklm"},"copyrightYear":2026,"image":"https://darlmklm.github.io/Sounds-of-Seongsu/thumbnail.jpg","url":"https://darlmklm.github.io/Sounds-of-Seongsu/shoemaker.html"}</script>
+<style>.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+<!--/SEO-BLOCK-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>:root{--bg:#000000;--ink:#ff0000;--dim:#858585;--border:rgba(255,255,255,.17)}
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--bg);font-family:Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#fff}
@@ -40,6 +74,8 @@ button:disabled{opacity:.5;cursor:wait}
 @media (max-width:790px){.header{left:13px;right:13px;top:14px}.brand{font-size:12px}.stats{font-size:10px}#notice,#help{display:none}#controls{left:12px;right:12px;top:128px;bottom:auto;grid-template-columns:1fr;gap:8px}.controls-left{order:2}.signal{order:1}.controls-right{order:3;justify-content:space-between}button{padding:8px 11px;min-height:36px}.meter-wrap{display:none}}
 </style><style>#hud{display:none!important}html,body{background:#000}</style></head>
 <body>
+<header class="sr-only"><h1>Sounds of Seongsu — 수제화거리</h1><p>수제화거리의 망치질과 재봉틀 소리를 날카로운 별의 생성과 소멸로 시각화한 인터랙티브 웹 작품입니다.</p><p><a href="index.html">홈으로</a></p></header>
+
 <canvas id="stage" aria-label="재봉틀 소리를 따라 별이 실처럼 궤적을 남기고, 망치 소리에 큰 별이 생기는 그래픽"></canvas>
 <div id="hud">
   <div class="header"><div class="brand">SOUNDPRINT / SEONGSU<small>03 — 수제화거리 / SEWING → TRAIL · HAMMER → STAR</small></div><div class="stats"><span>STACK <b id="stackCount">00 STARS</b></span><span id="sewState">SEWING / —</span><span id="audioState">AUDIO NOT STARTED</span><span id="glitchState">LAST HIT / —</span></div></div>
@@ -485,7 +521,7 @@ function detectStitches(mono,sr){
     if(audio.paused && decodeDone)audioState.textContent=audio.ended?'END / REPLAY':'PAUSED';
     else if(!audio.paused)audioState.textContent='SEWING → TRAIL · HAMMER → STAR / LIVE';
   }
-  playButton.addEventListener('click',playPause);window.__audio=audio;
+  playButton.addEventListener('click',playPause);window.__audio=audio;audio.addEventListener('play',()=>{try{started=true}catch(e){}});setTimeout(()=>{try{if(!decodeDone&&!decodeBusy){decodeBusy=fetchBytes().then(prepareAudio).catch(console.error).finally(()=>{decodeBusy=null});}}catch(e){}},0);
   restartButton.addEventListener('click',async()=>{
     if(!decodeDone){await playPause();return;}
     completedCycles=0;lastAudioT=0;started=true;audio.currentTime=0;
@@ -562,8 +598,22 @@ function detectStitches(mono,sr){
   }
 
   /* ───────── RENDER ───────── */
+  let voiceStars=[],vHook=0,vWalk=0,vSpawn=0,vLast=performance.now();
+  function voiceOn(){return !!(window.VOICE&&VOICE.on);}
+  function spawnVoiceStar(lv,small,forceKind){
+    const r=Math.random,sh=makeStar(lv,r,forceKind);
+    let R,life,cx,cy;
+    if(small){R=46+lv*70;life=.9+.7*r();vWalk+=.35+r()*.2;cx=BOX.x+BOX.w*(.5+.46*Math.sin(vWalk*.9+1));cy=BOX.y+BOX.h*(.5+.42*Math.sin(vWalk*1.37));}
+    else{R=TUNE.STAR_MIN_R+(TUNE.STAR_MAX_R-TUNE.STAR_MIN_R)*Math.pow(lv,TUNE.SIZE_GAMMA);life=TUNE.LIFE_MIN+(TUNE.LIFE_MAX-TUNE.LIFE_MIN)*Math.pow(lv,.8);
+      const pad=R<130?-R*1.05:(r()<.7?60:260);cx=BOX.x-pad+r()*(BOX.w+pad*2);cy=BOX.y-pad+r()*(BOX.h+pad*2);}
+    voiceStars.push({s:{R,life,cx,cy,ang:r()*6.283,pts:sh.pts,kind:sh.kind,lv,t0:0},born:performance.now()});
+    if(voiceStars.length>70)voiceStars.shift();
+  }
   function render(now){
     requestAnimationFrame(render);
+    const vnow=performance.now(),vdt=Math.min(.05,(vnow-vLast)/1000);vLast=vnow;
+    if(window.VOICE&&!vHook){vHook=1;VOICE.onOnset(function(s){if(VOICE.on)spawnVoiceStar(Math.min(.8,.12+s*.6),false);});}
+    if(voiceOn()&&VOICE.level>.3){vSpawn-=vdt;if(vSpawn<=0){vSpawn=.13-.06*VOICE.level;spawnVoiceStar(VOICE.level,true);}}
     const t=audio.currentTime||0;
     if(started&&decodeDone&&!audio.paused&&!audio.seeking&&t<lastAudioT-.7)completedCycles++;
     lastAudioT=t;
@@ -575,6 +625,10 @@ function detectStitches(mono,sr){
     // active stars (pure function of audio time)
     const activeH=[], activeS=[];
     let lastHit=null;
+    if(voiceOn()){
+      voiceStars=voiceStars.filter(v=>(vnow-v.born)/1000<v.s.life);
+      for(const v of voiceStars){const age=(vnow-v.born)/1000;activeH.push({s:v.s,age});if(age<.12&&v.s.R>130)lastHit=Object.assign({},v.s,{t0:-age+t});}
+    }
     if(ready){
       const lay=layoutCycle(completedCycles);
       for(const s of lay.hammer){
@@ -684,14 +738,14 @@ function detectStitches(mono,sr){
     var n=desc.innerHTML.split('<br>').length;desc.style.left=(g.ox+1548*g.sc)+'px';desc.style.top=(g.oy+(558-n*12)*g.sc)+'px';
     desc.style.fontSize=(12.5*g.sc)+'px';desc.style.lineHeight=(24*g.sc)+'px';}
   addEventListener('resize',layout);layout();setTimeout(function(){desc.classList.add('on');},50);
-  addEventListener('popstate',function(){location.reload();});
+  addEventListener('popstate',function(){window.__spa?__spa(location.href,true):location.reload();});
   /* keys: page is final, no controls. Esc = back to home */
-  addEventListener('keydown',function(e){if(e.key==='Escape'){location.href='index.html';return;}e.stopImmediatePropagation();},true);
+  addEventListener('keydown',function(e){if(e.key==='Escape'){window.__spa?__spa('index.html'):(location.href='index.html');return;}e.stopImmediatePropagation();},true);
   /* EXIT door -> home */
   function onDoor(e){var g=geom(),x=(e.clientX-g.ox)/g.sc,y=(e.clientY-g.oy)/g.sc,p=10;
     return x>=DOOR.x-p&&x<=DOOR.x+DOOR.w+p&&y>=DOOR.y-p&&y<=DOOR.y+DOOR.h+p;}
   addEventListener('pointermove',function(e){document.body.style.cursor=onDoor(e)?'pointer':'';});
-  addEventListener('pointerdown',function(e){if(onDoor(e)){e.stopImmediatePropagation();document.body.style.transition='opacity .25s';document.body.style.opacity='0';setTimeout(function(){location.href='index.html';},230);}},true);
+  addEventListener('pointerdown',function(e){if(onDoor(e)){e.stopImmediatePropagation();document.body.style.transition='opacity .25s';document.body.style.opacity='0';setTimeout(function(){window.__spa?__spa('index.html'):(location.href='index.html');},230);}},true);
   /* autoplay: try right away, fall back to the first click/tap/key if the browser blocks sound */
   var pb=document.getElementById('playButton'),tried=0,armed=false;
   function playing(){return window.__audio&&!window.__audio.paused;}
@@ -712,4 +766,72 @@ function detectStitches(mono,sr){
   },120);
 })();
 </script>
-</body></html>
+<script>/* LIVE VOICE: microphone → real-time features (never recorded, never uploaded; audio stays in the browser).
+   window.VOICE = { on, level, b9[9], b4[4], splash,height,low,air, onOnset(fn), toggle() } */
+(function(){
+  var V=window.VOICE={on:false,level:0,b9:new Float32Array(9),b4:new Float32Array(4),splash:0,height:0,low:0,air:0,hit:0,t:0,_cbs:[],
+    onOnset:function(f){V._cbs.push(f);}};
+  var ctx=null,an=null,stream=null,buf=null,raf=0,btn=null,note=null;
+  var floor=-90,ref=-40,pk=new Float32Array(9).fill(-60),pkB=new Float32Array(4).fill(-60),prev=0,lastOn=0,sm=0;
+  var E9=[80,150,250,400,650,1000,1700,2800,5000,9000];            // 9 log bands (voice range)
+  var E4=[60,250,1000,3500,11000];
+  function bandDb(f0,f1,sr,N,d){var h=sr/N,a=Math.max(1,Math.round(f0/h)),b=Math.min(d.length-1,Math.max(a+1,Math.round(f1/h))),p=0;for(var k=a;k<b;k++)p+=Math.pow(10,d[k]/10);return 10*Math.log10(p/(b-a)+1e-14);}
+  function norm(db,peak,fl){var span=Math.max(18,peak-fl);return Math.min(1,Math.max(0,(db-fl-4)/span));}
+  function frame(){
+    raf=requestAnimationFrame(frame);if(!V.on||!an)return;
+    an.getFloatFrequencyData(buf);var sr=ctx.sampleRate,N=an.fftSize,i;
+    var tot=bandDb(80,8000,sr,N,buf);
+    // adaptive noise floor (quick to fall, very slow to rise) and speech reference (quick to rise, slow to fall)
+    floor=tot<floor?tot:floor+(tot-floor)*.0015;
+    ref=tot>ref?tot:ref-.03;if(ref<floor+22)ref=floor+22;
+    var gate=tot>floor+9?1:0, lv=gate?norm(tot,ref,floor):0;
+    sm+=(lv-sm)*(lv>sm?.55:.12);V.level=sm;
+    for(i=0;i<9;i++){var d=bandDb(E9[i],E9[i+1],sr,N,buf);if(d>pk[i])pk[i]=d;else pk[i]-=.03;
+      var v=gate?norm(d,Math.max(pk[i],floor+22),floor+4):0;V.b9[i]+=(v-V.b9[i])*(v>V.b9[i]?.6:.14);}
+    for(i=0;i<4;i++){var d2=bandDb(E4[i],E4[i+1],sr,N,buf);if(d2>pkB[i])pkB[i]=d2;else pkB[i]-=.03;
+      var v2=gate?norm(d2,Math.max(pkB[i],floor+22),floor+4):0;V.b4[i]+=(v2-V.b4[i])*(v2>V.b4[i]?.6:.14);}
+    var lo=(V.b9[0]+V.b9[1]+V.b9[2])/3,hi=(V.b9[6]+V.b9[7]+V.b9[8])/3,mid=(V.b9[3]+V.b9[4]+V.b9[5])/3;
+    V.low=lo;V.air=hi;V.splash=Math.min(1,hi*.6+mid*.5);V.height=Math.min(1,.55*V.level+.45*mid);
+    // onset: sudden rise of the level
+    var now=performance.now()/1000,rise=lv-prev;prev=lv*.6+prev*.4;V.hit=Math.max(0,V.hit-.05);
+    if(gate&&rise>.22&&now-lastOn>.16){lastOn=now;V.hit=1;var s=Math.min(1,.4+rise);V._cbs.forEach(function(f){try{f(s,V);}catch(e){}});}
+  }
+  function note_(t){if(!note)return;note.textContent=t;note.style.opacity=1;clearTimeout(note._t);note._t=setTimeout(function(){note.style.opacity=0;},3800);}
+  function paint(){if(!btn)return;btn.dataset.on=V.on?'1':'0';btn.querySelector('.vt').textContent=V.on?'MIC ON — 내 목소리 인식 중 (M: 끄기)':'MIC OFF — 마이크 켜기 (M)';}
+  function setAudio(on){var a=window.__audio;if(!a)return;try{if(on){a._vol=a.volume;a.volume=0;}else if(a._vol!=null)a.volume=a._vol;}catch(e){}}
+  V.toggle=function(){
+    if(V.on){V.on=false;if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;window.__micStream=null;if(ctx){try{ctx.close();}catch(e){}ctx=null;}an=null;
+      V.level=V.splash=V.height=V.low=V.air=0;V.b9.fill(0);V.b4.fill(0);paint();document.dispatchEvent(new Event('voicechange'));return Promise.resolve();}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){note_('이 브라우저에서는 마이크를 사용할 수 없어요 (https 필요)');return Promise.resolve();}
+    var old=window.__micStream,have=old&&old.active&&old.getAudioTracks().some(function(t){return t.readyState==='live';});
+    return (have?Promise.resolve(old):navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}})).then(function(s){
+      window.__micStream=s;stream=s;if(window.__voiceCtx){try{window.__voiceCtx.close();}catch(e){}}var AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();window.__voiceCtx=ctx;if(ctx.resume)ctx.resume();
+      an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.35;an.minDecibels=-110;an.maxDecibels=-10;
+      ctx.createMediaStreamSource(s).connect(an);buf=new Float32Array(an.frequencyBinCount);
+      floor=-90;ref=-50;prev=0;sm=0;pk.fill(-60);pkB.fill(-60);V.on=true;paint();
+      document.dispatchEvent(new Event('voicechange'));
+    }).catch(function(e){note_('마이크 사용이 허용되지 않았어요 — 주소창 왼쪽 자물쇠에서 마이크를 허용해 주세요');});
+  };
+  function ui(){
+    if(document.getElementById('voiceBtn'))return;
+    var st=document.createElement('style');
+    st.textContent='#voiceBtn,#voiceBtn *{box-sizing:border-box;margin:0;text-transform:none;height:auto;min-width:0}#voiceBtn{position:fixed;z-index:9;left:22px;bottom:20px;display:flex;align-items:center;gap:9px;padding:9px 14px 9px 11px;border:1px solid rgba(255,255,255,.55);border-radius:99px;background:rgba(0,0,0,.35);color:#fff;font:600 11.5px/1 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;letter-spacing:.02em;cursor:pointer;backdrop-filter:blur(4px)}'+
+    '#voiceBtn .vd{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.6}#voiceBtn[data-on="1"]{border-color:#ff4b4b}#voiceBtn[data-on="1"] .vd{background:#ff4b4b;opacity:1;animation:vp 1s infinite}'+
+    '@keyframes vp{50%{transform:scale(1.5);opacity:.5}}#voiceNote{position:fixed;z-index:9;left:22px;bottom:62px;max-width:380px;color:#fff;font:500 11.5px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;opacity:0;transition:opacity .5s;pointer-events:none;text-shadow:0 0 6px #000}';
+    document.head.appendChild(st);
+    btn=document.createElement('button');btn.id='voiceBtn';btn.type='button';btn.innerHTML='<span class="vd"></span><span class="vt"></span>';
+    note=document.createElement('div');note.id='voiceNote';document.body.appendChild(note);   // no visible button: the microphone is simply on (M key still toggles it)
+    btn.addEventListener('click',function(e){e.stopPropagation();V.toggle();});
+    btn.addEventListener('pointerdown',function(e){e.stopPropagation();});
+    paint();setTimeout(function(){if(!V.on)V.toggle();},400);   // on by default: the browser asks for the microphone once
+  }
+  window.__spa=function(href,noPush){
+    return fetch(href).then(function(r){return r.text();}).then(function(html){
+      if(!noPush)history.pushState({},'',href);document.open();document.write(html);document.close();
+    }).catch(function(){location.href=href;});
+  };
+  addEventListener('keydown',function(e){if((e.key==='m'||e.key==='M')&&!e.metaKey&&!e.ctrlKey&&!(e.target&&e.target.tagName==='INPUT'))V.toggle();});
+  if(document.body)ui();else addEventListener('DOMContentLoaded',ui);
+  frame();
+})();
+</script></body></html>
